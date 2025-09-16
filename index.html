@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Bitcoin Trading Dashboard</title>
+
+<meta name="theme-color" content="#3b82f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bitcoin Dashboard">
+
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkJpdGNvaW4gVHJhZGluZyBEYXNoYm9hcmQiLAogICJzaG9ydF9uYW1lIjogIkJUQyBEYXNoYm9hcmQiLAogICJkZXNjcmlwdGlvbiI6ICJEYXNoYm9hcmQgZGUgdHJhZGluZyBkZSBCaXRjb2luIiwKICAic3RhcnRfdXJsIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZjNmNGY2IiwKICAidGhlbWVfY29sb3IiOiAiIzNiODJmNiIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjNhV1IwYUQwaU5USTNJaUJvWldsbmFIUTlJalV5TnlJZ2RtbGxkMEp2ZUQwaU1DQXdJRFV5TnlBMU1qY2lJR1pwYkd3OUlpTm1Oemt6TVdFaVBnb2dJRHh5WldOMElIZzlJakkySWlCNVBTSXlOaUlnZDJsa2RHZzlJalEzTlNJZ2FHVnBaMmgwUFNJME56VWlJSEo0UFNJeUlpQm1hV3hzUFNJalpUUmpOMk1pTHo0S1BDOXpkbWMrIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTI3IiBoZWlnaHQ9IjUyNyIgdmlld0JveD0iMCAwIDUyNyA1MjciIGZpbGw9IiNmNzkzMWEiPgogIDxyZWN0IHg9IjI2IiB5PSIyNiIgd2lkdGg9IjQ3NSIgaGVpZ2h0PSI0NzUiIHJ4PSIyIiBmaWxsPSIjZTRjN2MiLz4KPC9zdmc+">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 10px; color: #333; overflow-x: hidden; }
+.container { max-width: 100%; margin: 0 auto; }
+.header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 15px; border-radius: 20px; margin-bottom: 15px; text-align: center; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+.title { font-size: 1.4rem; font-weight: 700; color: #1f2937; margin-bottom: 5px; }
+.subtitle { color: #6b7280; font-size: 0.8rem; }
+.controls { display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.btn { padding: 10px 16px; border: none; border-radius: 25px; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); position: relative; overflow: hidden; }
+.btn:active { transform: scale(0.95); }
+.btn-primary { background: linear-gradient(45deg, #3b82f6, #1d4ed8); color: white; }
+.btn-success { background: linear-gradient(45deg, #10b981, #059669); color: white; }
+.btn-danger { background: linear-gradient(45deg, #ef4444, #dc2626); color: white; }
+.signal { padding: 20px; border-radius: 20px; margin-bottom: 15px; text-align: center; color: white; box-shadow: 0 8px 32px rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
+.signal-buy { background: linear-gradient(135deg, #10b981, #059669); }
+.signal-sell { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.signal-hold { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.signal-wait { background: linear-gradient(135deg, #6b7280, #4b5563); }
+.signal h2 { font-size: 1.8rem; margin-bottom: 8px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+.signal p { font-size: 0.9rem; opacity: 0.9; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+.card { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 15px; border-radius: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); text-align: center; }
+.card-title { color: #6b7280; font-size: 0.75rem; margin-bottom: 5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.card-value { font-size: 1.3rem; font-weight: 800; color: #1f2937; margin-bottom: 3px; }
+.card-change { font-size: 0.8rem; font-weight: 600; }
+.green { color: #10b981; }
+.red { color: #ef4444; }
+.trades-container { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 15px; border-radius: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); margin-bottom: 20px; }
+.section-title { font-size: 1.2rem; font-weight: 700; color: #1f2937; margin-bottom: 15px; text-align: center; }
+.input { flex: 1; padding: 12px; border: 2px solid #e5e7eb; border-radius: 15px; font-size: 16px; background: white; }
+.trades-list { max-height: 300px; overflow-y: auto; }
+.trade-item { background: white; padding: 12px; border-radius: 15px; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+.trade-type { font-size: 0.7rem; padding: 3px 8px; border-radius: 10px; font-weight: 600; text-transform: uppercase; }
+.trade-buy { background: #dcfce7; color: #166534; }
+.trade-sell { background: #fee2e2; color: #991b1b; }
+.trade-hold { background: #fef3c7; color: #92400e; }
+.trade-details { font-size: 0.8rem; color: #6b7280; margin-top: 2px; }
+.trade-amount { font-weight: 600; color: #1f2937; }
+.delete-btn { padding: 6px 10px; background: #fee2e2; color: #991b1b; border: none; border-radius: 10px; font-size: 0.7rem; cursor: pointer; }
+.no-trades { text-align: center; padding: 30px; color: #6b7280; font-style: italic; }
+.error, .offline { padding: 12px; border-radius: 15px; margin-bottom: 15px; text-align: center; font-size: 0.9rem; font-weight: 600; }
+.error { background: #fee2e2; color: #991b1b; }
+.offline { background: #fed7aa; color: #9a3412; }
+.floating-add { position: fixed; bottom: 20px; right: 20px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(45deg, #3b82f6, #1d4ed8); color: white; border: none; font-size: 24px; cursor: pointer; box-shadow: 0 4px 20px rgba(59,130,246,0.4); z-index: 1000; }
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+.modal-content { background: white; padding: 20px; border-radius: 20px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.close-modal { float: right; background: none; border: none; font-size: 24px; cursor: pointer; color: #6b7280; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.card, .trade-item, .signal { animation: fadeIn 0.5s ease forwards; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1 class="title" id="page-title">Bitcoin Trading</h1>
+    <p class="subtitle" id="last-update">Carregant...</p>
+    <div class="controls">
+      <button class="btn btn-primary" onclick="updateData()"><span id="btn-refresh">🔄</span></button>
+      <button class="btn btn-success" onclick="exportData()">📤</button>
+      <select id="language-selector" onchange="changeLanguage(this.value)">
+        <option value="ca">🔵 Català</option>
+        <option value="en">🔴 English</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="error-message" class="error" style="display: none;"></div>
+  <div id="offline-message" class="offline" style="display: none;">⚠️ Mode fora de línia.</div>
+
+  <div id="signal" class="signal signal-wait">
+    <h2><span id="signal-text">⏳</span></h2>
+    <p id="signal-desc">Carregant dades del mercat...</p>
+  </div>
+
+  <div class="cards">
+    <div class="card"><p class="card-title" id="price-title">💰 PREU BTC</p><p class="card-value" id="btc-price">--</p><p class="card-change" id="btc-change">--</p></div>
+    <div class="card"><p class="card-title">😨 FEAR & GREED</p><p class="card-value" id="fear-greed">--</p><p class="card-change" id="fear-classification">--</p></div>
+    <div class="card"><p class="card-title" id="portfolio-title">💼 CARTERA</p><p class="card-value" id="portfolio-btc">0.00</p><p class="card-change" id="portfolio-value">$0</p></div>
+    <div class="card"><p class="card-title" id="trades-title">📊 OPERACIONS</p><p class="card-value" id="trades-count">0</p><p class="card-change" id="trades-summary">--</p></div>
+  </div>
+
+  <div class="trades-container">
+    <h2 class="section-title" id="trades-list-title">📋 Les meves operacions</h2>
+    <div id="no-trades" class="no-trades">💤 Encara no hi ha operacions</div>
+    <div class="trades-list" id="trades-list" style="display: none;"></div>
+    <button class="btn btn-danger" onclick="clearAllTrades()" id="clear-all-btn" style="display: none; width: 100%; margin-top: 10px;">🗑️ Esborrar tot</button>
+  </div>
+</div>
+
+<button class="floating-add" onclick="openTradeModal()">+</button>
+
+<div class="modal" id="trade-modal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeTradeModal()">&times;</button>
+    <h2 class="section-title" id="new-trade-title">➕ Nova Operació</h2>
+    <form class="form" onsubmit="addTrade(event)">
+      <input type="number" step="any" placeholder="Quantitat en BTC" id="trade-amount" class="input" required/>
+      <select id="trade-type" class="input"><option value="buy">🟢 Compra</option><option value="sell">🔴 Venda</option><option value="hold">🟡 Mantenir</option></select>
+      <button type="submit" class="btn btn-primary" id="add-trade-btn" style="width: 100%;">✅ Afegir Operació</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---------- ESTAT DE L'APLICACIÓ ----------
+let currentLang = 'ca';
+let lastUpdateTime = null;
+let bitcoinPrice = { price: 0, change24h: 0 };
+let fearGreedIndex = { value: 0, classification: 'N/A' };
+let trades = JSON.parse(localStorage.getItem('btc-trades-v2') || '[]');
+
+// ---------- TRADUCCIONS (mateix objecte que abans) ----------
+const translations = {
+  ca: { title: "Bitcoin Trading", lastUpdate: "Última actualització", price: "💰 PREU BTC", portfolio: "💼 CARTERA", tradesTitle: "📊 OPERACIONS", newTrade: "➕ Nova Operació", amountPlaceholder: "Quantitat en BTC", buy: "Compra", sell: "Venda", hold: "Mantenir", addTrade: "✅ Afegir", noTrades: "💤 Encara no hi ha operacions", clearAll: "🗑️ Esborrar tot", delete: "Esborrar", confirmClear: "Estàs segur que vols esborrar totes les operacions?", invalidAmount: "Si us plau, introdueix una quantitat vàlida i positiva.", tradesList: "📋 Les meves operacions", errorAPI: "Error en carregar les dades des del servidor.", offline: "⚠️ Sense connexió. No es poden carregar dades noves.", signalDesc: { buy: "Por extrema al mercat. Pot ser una oportunitat de compra.", sell: "Avarícia extrema. Considera prendre beneficis.", hold: "Mercat estable. Es recomana mantenir la posició.", wait: "El mercat està indecís. Millor esperar un senyal clar." } },
+  en: { title: "Bitcoin Trading", lastUpdate: "Last update", price: "💰 BTC PRICE", portfolio: "💼 PORTFOLIO", tradesTitle: "📊 TRADES", newTrade: "➕ New Trade", amountPlaceholder: "Amount in BTC", buy: "Buy", sell: "Sell", hold: "Hold", addTrade: "✅ Add", noTrades: "💤 No trades yet", clearAll: "🗑️ Clear all", delete: "Delete", confirmClear: "Are you sure you want to clear all trades?", invalidAmount: "Please enter a valid, positive amount.", tradesList: "📋 My trades", errorAPI: "Error loading data from the server.", offline: "⚠️ Offline. Cannot load new data.", signalDesc: { buy: "Extreme fear in the market. Could be a buying opportunity.", sell: "Extreme greed. Consider taking profits.", hold: "Stable market. Holding the position is recommended.", wait: "The market is undecided. Better to wait for a clear signal." } }
+};
+function t(key) { return translations[currentLang][key] || key; }
+function formatNumber(num, decimals = 2) { return new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(num); }
+
+// ---------- LÒGICA PRINCIPAL DE L'APLICACIÓ ----------
+
+async function updateData() {
+  const btnRefresh = document.getElementById('btn-refresh');
+  const errorMsg = document.getElementById('error-message');
+  btnRefresh.innerHTML = '⏳';
+  errorMsg.style.display = 'none';
+
+  if (!navigator.onLine) {
+    document.getElementById('offline-message').style.display = 'block';
+    btnRefresh.innerHTML = '🔄';
+    return;
+  }
+
+  try {
+    // === CANVI PRINCIPAL: UNA ÚNICA PETICIÓ A LA NOSTRA API ===
+    const response = await fetch('/api/market-data');
+    if (!response.ok) {
+      throw new Error(`El servidor ha respost amb l'error: ${response.status}`);
+    }
+    const data = await response.json();
+
+    // Actualitzem les variables globals amb les dades del nostre servidor
+    bitcoinPrice = data.bitcoinPrice;
+    fearGreedIndex = data.fearGreedIndex;
+    lastUpdateTime = new Date(data.timestamp);
+    
+  } catch (error) {
+    console.error("Error en obtenir dades:", error);
+    errorMsg.textContent = t('errorAPI');
+    errorMsg.style.display = 'block';
+  } finally {
+    btnRefresh.innerHTML = '🔄';
+    updateUI(); // Actualitzem la interfície amb les dades noves (o les antigues si ha fallat)
+  }
+}
+
+function updateUI() {
+  document.getElementById('last-update').textContent = lastUpdateTime ? `${t('lastUpdate')}: ${lastUpdateTime.toLocaleString()}` : 'Carregant...';
+  // (La resta de la funció `updateUI` és exactament la mateixa que en la versió anterior)
+  document.documentElement.lang = currentLang;
+  document.getElementById('page-title').textContent = t('title');
+  document.getElementById('price-title').textContent = t('price');
+  document.getElementById('portfolio-title').textContent = t('portfolio');
+  document.getElementById('trades-title').textContent = t('tradesTitle');
+  document.getElementById('trades-list-title').textContent = t('tradesList');
+  document.getElementById('clear-all-btn').innerHTML = `🗑️ ${t('clearAll')}`;
+  document.getElementById('no-trades').textContent = t('noTrades');
+  const priceText = bitcoinPrice.price > 0 ? `$${formatNumber(bitcoinPrice.price, 0)}` : '--';
+  document.getElementById('btc-price').textContent = priceText;
+  if (bitcoinPrice.price > 0) { const changeElem = document.getElementById('btc-change'); changeElem.textContent = `${bitcoinPrice.change24h >= 0 ? '+' : ''}${formatNumber(bitcoinPrice.change24h, 1)}%`; changeElem.className = `card-change ${bitcoinPrice.change24h >= 0 ? 'green' : 'red'}`; }
+  document.getElementById('fear-greed').textContent = fearGreedIndex.value > 0 ? fearGreedIndex.value : '--';
+  document.getElementById('fear-classification').textContent = fearGreedIndex.classification;
+  const totalBTC = trades.reduce((sum, trade) => { if (trade.type === 'buy') return sum + trade.amount; if (trade.type === 'sell') return sum - trade.amount; return sum; }, 0);
+  document.getElementById('portfolio-btc').textContent = formatNumber(totalBTC, 8);
+  document.getElementById('portfolio-value').textContent = bitcoinPrice.price > 0 ? `$${formatNumber(totalBTC * bitcoinPrice.price, 0)}` : '$--';
+  const buyCount = trades.filter(t => t.type === 'buy').length; const sellCount = trades.filter(t => t.type === 'sell').length;
+  document.getElementById('trades-count').textContent = trades.length;
+  document.getElementById('trades-summary').textContent = trades.length ? `${buyCount}📈 ${sellCount}📉` : '--';
+  document.getElementById('new-trade-title').textContent = t('newTrade'); document.getElementById('trade-amount').placeholder = t('amountPlaceholder'); document.getElementById('add-trade-btn').innerHTML = `✅ ${t('addTrade')}`;
+  const typeSelect = document.getElementById('trade-type'); typeSelect.innerHTML = `<option value="buy">🟢 ${t('buy')}</option><option value="sell">🔴 ${t('sell')}</option><option value="hold">🟡 ${t('hold')}</option>`;
+  updateSignal();
+  updateTradesList();
+}
+
+function updateSignal() {
+  // (Aquesta funció és exactament la mateixa que en la versió anterior)
+  const fear = fearGreedIndex.value; let signal, signalClass, emoji, description;
+  if (fear > 0 && fear < 25) { signal = "BUY"; signalClass = "signal-buy"; emoji = "🚀"; description = t('signalDesc').buy; } else if (fear > 75) { signal = "SELL"; signalClass = "signal-sell"; emoji = "⚠️"; description = t('signalDesc').sell; } else if (fear >= 25 && fear <= 55) { signal = "HOLD"; signalClass = "signal-hold"; emoji = "✋"; description = t('signalDesc').hold; } else { signal = "WAIT"; signalClass = "signal-wait"; emoji = "⏳"; description = t('signalDesc').wait; }
+  const signalElement = document.getElementById('signal'); signalElement.className = `signal ${signalClass}`; document.getElementById('signal-text').textContent = `${emoji} ${signal}`; document.getElementById('signal-desc').textContent = description;
+}
+
+function updateTradesList() {
+  // (Aquesta funció és exactament la mateixa que en la versió anterior)
+  const list = document.getElementById('trades-list'); const noTradesMsg = document.getElementById('no-trades'); const clearBtn = document.getElementById('clear-all-btn');
+  if (trades.length === 0) { noTradesMsg.style.display = 'block'; list.style.display = 'none'; clearBtn.style.display = 'none'; } else { noTradesMsg.style.display = 'none'; list.style.display = 'block'; clearBtn.style.display = 'block'; list.innerHTML = ''; trades.forEach((trade) => { const div = document.createElement('div'); div.className = 'trade-item'; const typeEmoji = { buy: '🟢', sell: '🔴', hold: '🟡' }[trade.type]; const typeClass = `trade-${trade.type}`; div.innerHTML = `<div class="trade-info"><div><span class="trade-type ${typeClass}">${typeEmoji} ${t(trade.type)}</span></div><div class="trade-details"><span class="trade-amount">${formatNumber(trade.amount, 8)} BTC</span> • $${formatNumber(trade.price, 0)} • ${new Date(trade.date).toLocaleDateString()}</div></div><button class="delete-btn" onclick="deleteTrade(${trade.id})">${t('delete')}</button>`; list.appendChild(div); }); }
+}
+
+function addTrade(event) {
+  event.preventDefault();
+  const amount = parseFloat(document.getElementById('trade-amount').value);
+  if (isNaN(amount) || amount <= 0) { alert(t('invalidAmount')); return; }
+  const newTrade = { id: Date.now(), amount, type: document.getElementById('trade-type').value, price: bitcoinPrice.price, date: new Date().toISOString() };
+  trades.unshift(newTrade);
+  localStorage.setItem('btc-trades-v2', JSON.stringify(trades));
+  updateUI();
+  closeTradeModal();
+  document.getElementById('trade-amount').value = '';
+}
+function deleteTrade(id) { trades = trades.filter(trade => trade.id !== id); localStorage.setItem('btc-trades-v2', JSON.stringify(trades)); updateUI(); }
+function clearAllTrades() { if (confirm(t('confirmClear'))) { trades = []; localStorage.removeItem('btc-trades-v2'); updateUI(); } }
+function exportData() { if (trades.length === 0) return; const dataStr = JSON.stringify(trades, null, 2); const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr); const linkElement = document.createElement('a'); linkElement.setAttribute('href', dataUri); linkElement.setAttribute('download', 'bitcoin_trades.json'); linkElement.click(); }
+function changeLanguage(lang) { currentLang = lang; updateUI(); }
+function openTradeModal() { document.getElementById('trade-modal').style.display = 'flex'; }
+function closeTradeModal() { document.getElementById('trade-modal').style.display = 'none'; }
+
+// ---------- INICIALITZACIÓ ----------
+document.addEventListener('DOMContentLoaded', () => {
+  updateUI(); // Fa una primera renderització de la UI
+  updateData(); // Comença la primera càrrega de dades des del nostre servidor
+  setInterval(updateData, 60 * 1000); // Refresca les dades cada 60 segons
+  window.addEventListener('online', () => document.getElementById('offline-message').style.display = 'none');
+  window.addEventListener('offline', () => document.getElementById('offline-message').style.display = 'block');
+});
+</script>
+</body>
+</html>
